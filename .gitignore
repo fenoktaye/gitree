@@ -1,0 +1,6 @@
+node_modules/
+dist/
+release/
+test-output/
+.DS_Store
+gitree-*-kaynak.zip
