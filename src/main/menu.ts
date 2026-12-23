@@ -2,7 +2,7 @@ import { Menu, type MenuItemConstructorOptions } from 'electron'
 import { t } from '../shared/strings.ts'
 import type { MenuCommand } from '../shared/types.ts'
 
-/** Menu places and shortcuts follow Sourcetree for Mac; Ctrl stands in for Cmd elsewhere. */
+/** Shortcuts are chosen for macOS; Ctrl stands in for Cmd elsewhere. */
 export function installMenu(send: (command: MenuCommand) => void): void {
   const item = (label: string, accelerator: string, command: MenuCommand): MenuItemConstructorOptions => ({
     label,

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-gitree: Windows, macOS ve Linux için Sourcetree alternatifi masaüstü git arayüzü. Electron + React + TypeScript; git işleri kurulu `git` komutuyla yapılır. Özellikler, kısayollar, bilinen sınırlar ve teknoloji seçiminin gerekçesi [README.md](README.md) içindedir.
+gitree: Windows, macOS ve Linux için masaüstü git arayüzü. Electron + React + TypeScript; git işleri kurulu `git` komutuyla yapılır. Tanıtım, kısayollar ve denenen sistemler [README.md](README.md), özelliklerin tamamı ve bilinen sınırlar [docs/guide.md](docs/guide.md), paketleme ve teknoloji seçiminin gerekçesi [docs/development.md](docs/development.md) içindedir.
 
 ## Komutlar
 
@@ -13,6 +13,7 @@ npm run typecheck
 npm test             # birim testleri, Electron gerekmez
 npm run test:e2e     # derler, gerçek uygulamayı sürer; ekransız Linux'ta başına: xvfb-run -a
 npm run package      # bulunulan sistem için release/ altına
+npm run screenshots  # README görüntülerini docs/images/ altına yeniden alır
 ```
 
 Tek test: `node --test --test-name-pattern="amends" test/git.test.ts`
@@ -84,7 +85,8 @@ Yeni menü komutu: `MenuCommand` tipi, `menu.ts`, sonra `App.tsx` ya da `Reposit
 - Bütün sekmeler bağlı kalır, arkadakiler gizlenir: menü dinleyen ya da yenileyen kod `active` değerine bakmalı.
 - Renkler `styles.css` başındaki değişkenlerden gelir ve `light-dark()` ile iki temayı da kapsar; doğrudan renk yazma. İkonlar `Icon.tsx` içindeki SVG yollarıdır.
 - CSP yalnızca yerel betiklere izin verir. Dış adres, CDN ya da uzak font ekleme.
-- Yerleşim ve kısayollar Sourcetree'nin Mac sürümünü izler; Windows ve Linux'ta ⌘ yerine Ctrl. Sourcetree'nin adını, renklerini ya da ikonlarını kopyalama.
+- Kısayollar macOS'a göre belirlenir; Windows ve Linux'ta ⌘ yerine Ctrl. Var olan yerleşimi ve kısayolları istenmeden değiştirme.
+- Başka bir git istemcisinin adını hiçbir metinde (arayüz, belge, yorum, commit iletisi) kullanma; renklerini ya da ikonlarını kopyalama.
 - Erişilebilir ad ve rolleri koru; e2e testleri öğeleri çoğunlukla bunlarla bulur.
 
 ## Kod biçimi
@@ -92,7 +94,7 @@ Yeni menü komutu: `MenuCommand` tipi, `menu.ts`, sonra `App.tsx` ya da `Reposit
 - Noktalı virgül yok, tek tırnak, 2 boşluk. Yerel içe aktarmalar uzantılı (`./git.ts`), tipler `import type` ile.
 - `erasableSyntaxOnly` açık: `enum`, `namespace` ve kurucuda parametre özelliği kullanılamaz.
 - `noUncheckedIndexedAccess` açık: dizi erişimi `undefined` olabilir.
-- Kod, kod yorumları ve test adları İngilizce; README ve bu dosya Türkçe. Yorum, kodun ne yaptığını değil nedenini anlatır.
+- Kod, kod yorumları ve test adları İngilizce; README ve `docs/` İngilizce, yanlarında Türkçe kopyaları (`*.tr.md`) var; bu dosya Türkçe. Yorum, kodun ne yaptığını değil nedenini anlatır.
 - Paketler tam sürümle sabit ve hepsi `devDependencies` içinde, çünkü çalışan her şey `dist/` içine paketlenir. `dependencies` altına eklenen ve paketlenmeyen bir modül pakete girmez.
 
 ## Platform farkları
@@ -109,5 +111,5 @@ Kod üç sistemde de çalışmalı. Yolları `node:path` ile kur, satır sonunda
 ## Bitirmeden önce
 
 1. `npm run typecheck` ve `npm test` geçmeli; arayüz ya da IPC değiştiyse `npm run test:e2e` de.
-2. Özellik, kısayol ya da sınır değiştiyse README'yi güncelle.
-3. README'deki "Ne, nerede denendi" tablosuna yalnızca gerçekten denenen sistemi yaz. Çalıştırmadığın şeyi denenmiş gösterme.
+2. Özellik, kısayol ya da sınır değiştiyse README'yi ve `docs/` sayfalarını iki dilde birlikte güncelle. Görünüm belirgin değiştiyse `npm run screenshots` çalıştır.
+3. README'deki "Status" (Türkçesinde "Durum") tablosuna yalnızca gerçekten denenen sistemi yaz. Çalıştırmadığın şeyi denenmiş gösterme.

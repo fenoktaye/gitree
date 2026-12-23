@@ -8,7 +8,7 @@ export const SHOTS = 'test-output'
 mkdirSync(SHOTS, { recursive: true })
 
 /** Starts gitree. GITREE_APP can point at a packaged executable; without it the built sources run. */
-export function starter() {
+export function starter(extraArgs: string[] = []) {
   const profile = mkdtempSync(join(tmpdir(), 'gitree-profile-'))
   // Saving the author must not reach the developer's own git configuration.
   const globalConfig = join(profile, 'gitconfig')
@@ -24,6 +24,7 @@ export function starter() {
         ...(process.platform === 'darwin' ? ['--use-mock-keychain'] : []),
         // Chromium refuses its sandbox to root, which is what containers often run as.
         ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
+        ...extraArgs,
       ],
     })
   return { launch, globalConfig, profile }

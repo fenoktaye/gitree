@@ -2,7 +2,7 @@
   "name": "gitree",
   "productName": "gitree",
   "version": "0.5.0",
-  "description": "Sourcetree alışkanlıklarını koruyan, Windows, macOS ve Linux için git arayüzü",
+  "description": "A desktop Git client for Windows, macOS and Linux",
   "private": true,
   "type": "module",
   "main": "dist/main.cjs",
@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
     "test:e2e": "npm run build && node test/e2e.ts && node test/e2e-sync.ts && node test/e2e-accounts.ts",
+    "screenshots": "npm run build && node test/screenshots.ts",
     "package": "npm run build && node scripts/package.mjs"
   },
   "devDependencies": {
